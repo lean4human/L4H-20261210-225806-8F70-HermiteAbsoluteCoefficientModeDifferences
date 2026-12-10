@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth order is the constant polynomial one. The permitted final index gives the lowest exponent of the same parity as the order.",
+      "clause": "physicists-normalization",
+      "conclusion": "The Lean coefficients are those of the physicists’ Hermite polynomial in the manuscript and the two OEIS expansions.",
+      "definitions": "The factors are the factorial of the order, the alternating sign, and the appropriate power of two. The two factorials in the denominator agree term for term with the displayed expansion.",
+      "dependencies": "The target uses the finite sum, rational field operations and polynomial monomial and coefficient definitions from its Mathlib imports.",
+      "hypotheses": "The summation range implies that twice the summation index is at most the order, so the natural subtraction in each monomial gives the displayed nonnegative exponent.",
+      "nonvacuity": "Every denominator factor is a positive factorial and the leading coefficient is a positive power of two, so each row has a nonzero coefficient.",
+      "quantifiers": "The formula defines one rational polynomial for every natural order, including zero. Its summation index runs from zero to the floor of half the order.",
+      "scope_and_credit": "The displayed normalization fleshes out OEIS A381524 using the HermiteH convention and the explicit fifth- and eighth-order examples credited in Sheppard’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the bounded natural exponent has to be zero. At positive orders the degree bound itself includes the leading term.",
+      "clause": "selector-range",
+      "conclusion": "The first conjunct requires the selected exponent to be at most the order, which puts it in the exact range used for each comparison.",
+      "definitions": "A function value is the exponent singled out by the whole-row maximum and the least-exponent tie rule. Its codomain supplies the lower bound zero.",
+      "dependencies": "The existence quantifier binds the same selector throughout the three selection conditions and both occurrences in the adjacent-order conclusion.",
+      "hypotheses": "The selector is defined at all natural orders with the zero offset in the first component of the OEIS offset field.",
+      "nonvacuity": "The finite row contains exponent zero and has a maximum, and the nonempty finite set of maximizers has a least exponent. This makes the selector specification attainable before imposing the jump law.",
+      "quantifiers": "The target existentially binds one function from natural orders to natural exponents, then imposes the selector conditions for every order.",
+      "scope_and_credit": "The least selected exponent is the sequence defined in Mike Sheppard’s OEIS A381524 name field. The manuscript calls it b and the source examples call it a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparisons include both ends of the row, including the single exponent available at order zero and the exponents with a parity zero coefficient.",
+      "clause": "absolute-maximum",
+      "conclusion": "The absolute value at each candidate exponent is at most the absolute value at the selected exponent, as required for a global maximum within the row.",
+      "definitions": "The coefficient operator reads the coefficient of the chosen power in the rational polynomial. Absolute value is applied to each coefficient before comparing them.",
+      "dependencies": "The inequality uses the rational absolute-value order and the same polynomial and function fixed in the preceding clauses.",
+      "hypotheses": "The guard is membership in the full natural exponent range. Zero coefficients and coefficients of either sign are included.",
+      "nonvacuity": "The selected exponent lies in the comparison range. The nonzero leading term supplies a positive absolute value, and the finite row attains its maximum.",
+      "quantifiers": "For each natural order, the inequality is required for every natural exponent from zero through that order.",
+      "scope_and_credit": "The comparison represents the words ignoring signs in Sheppard’s OEIS sequence name. The signed coefficient mode belongs to a separate sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the eighth-order example the absolute values at two and four are both largest, and the rule selects two.",
+      "clause": "least-tied-exponent",
+      "conclusion": "Every exponent tied with the selected exponent is at least the selected exponent. This makes the chosen maximizer the smallest.",
+      "definitions": "A tie means equality after absolute value. The selected exponent is already a maximizer by the preceding inequality.",
+      "dependencies": "This clause uses the full-row maximizing inequality to identify equality with the selected value as equality at the maximum.",
+      "hypotheses": "The implication has the exponent bound and equality of absolute values as premises, without a uniqueness premise on the maximum.",
+      "nonvacuity": "The selected exponent is itself an in-range equality case, and every other equally maximizing exponent satisfies the same implication.",
+      "quantifiers": "At every order, the tie implication ranges over all natural exponents at most that order.",
+      "scope_and_credit": "The least-exponent rule comes from the OEIS name and the eighth-order example. The separate classification of which orders have ties has its own OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial comparison is between orders zero and one. The eighth-order tie still uses the least exponent when forming its neighboring differences.",
+      "clause": "adjacent-integer-difference",
+      "conclusion": "The disjunction asserts that the signed consecutive difference equals positive one or negative one, in the same direction as the manuscript.",
+      "definitions": "Each of the two selector values is cast to an integer before subtracting the current value from the next value.",
+      "dependencies": "The jump law uses the very same witness certified as the least absolute maximizer at each order, and integer subtraction preserves the negative branch.",
+      "hypotheses": "The only conditions on the selector are the preceding three facts at each natural order. The difference clause has no further restriction on the orders or ties.",
+      "nonvacuity": "The comparisons start at zero and are substantive. The OEIS initial terms zero, one, two, one already illustrate both signed differences.",
+      "quantifiers": "The final universal quantifier applies to every natural order, comparing that order with its immediate successor.",
+      "scope_and_credit": "This is the full conjecture in the second Comments entry of Sheppard’s OEIS A381524 revision eighteen. Trureturing’s complete Lean proof is separately credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "899f741aed3605e923a6045ffe08e24335e23ce536d860221840fb030ef96cea",
+  "repository": "lean4human/L4H-20261210-225806-8F70-HermiteAbsoluteCoefficientModeDifferences",
+  "reviewer_operation": "site-review-BdCLEkI-aBmH6SfP0VSz4n_OEBQnBaSRB8N515KNhPc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target jointly cover the complete second Comments assertion in OEIS A381524. The name field, zero offset, HermiteH convention and explicit examples identify the same rational polynomial family and the least exponent attaining a maximal absolute coefficient. The single natural-number selector is certified for every order and compared at every successor using signed integer subtraction. The first Comments entry and the separately numbered A381737 conjectures concern the enumeration of tied orders and do not add a premise to the difference assertion.",
+  "source_digest": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72",
+  "target_id": "proposition"
+}
