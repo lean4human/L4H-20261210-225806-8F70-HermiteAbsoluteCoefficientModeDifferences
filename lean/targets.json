@@ -24,6 +24,30 @@
           "value": "该猜想刻画阶数每增加一阶时，使系数绝对值达到最大的最小指数的可能变化量，并涵盖最大值并列的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is included, every comparison covers both endpoints of a row, and the eighth-order tie between exponents two and four chooses two.",
+        "correspondence": {
+          "conclusion": "For each natural order, the selected exponent for the successor order minus the selected exponent for the current order equals positive one or negative one as an integer.",
+          "correspondence": "The function certified by the degree bound, absolute maximality and least tie is exactly the OEIS selector. The same function occurs twice in the consecutive-difference law.",
+          "definitions": "The examples and HermiteH program identify the physicists’ convention. The finite rational polynomial, comparison of absolute values and least-exponent tie rule express this source convention.",
+          "hypotheses": "The source starts at order zero. The quantified row covers all natural exponents through its order, with no exclusions for zeros, signs or ties.",
+          "reviewer": "site-review-BdCLEkI-aBmH6SfP0VSz4n_OEBQnBaSRB8N515KNhPc",
+          "scope": "The complete target is the difference assertion in the second Comments entry, supported by the sequence definition, offset and examples. The first Comments entry records a separate tie-order topic.",
+          "source_statement": "In OEIS A381524 revision eighteen, the name defines the least exponent of a largest coefficient ignoring signs. The second Comments entry conjectures that the consecutive differences are positive one or negative one."
+        },
+        "dependencies": "The target defines the polynomial directly from factorials, a bounded sum and rational monomials. Its proposition has no additional premise or dependency on the subsequent Trureturing proof.",
+        "domains": "Orders and exponents are natural numbers including zero. Coefficients are rational and the two exponents are converted to integers before subtraction.",
+        "evidence": {
+          "audit_sha256": "8cd2d962605e5e1eeca2469b9011f2e4075b780b97130bf8ca9d8074ae263107",
+          "owner_pull_request": 1,
+          "proposal_sha256": "899f741aed3605e923a6045ffe08e24335e23ce536d860221840fb030ef96cea"
+        },
+        "nonvacuity": "Every finite row has a nonzero leading coefficient and a least maximizing exponent. There is a successor for each natural order, including zero.",
+        "preparer": "site-publication-f97044b1414f858bdfe4d141dbe3d285604411d4",
+        "reviewer": "site-review-BdCLEkI-aBmH6SfP0VSz4n_OEBQnBaSRB8N515KNhPc",
+        "source_sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72",
+        "target_digest": "033c2d07e455bdc0ed96ad73cad7d7d14aa5315f660ad136a3917dfe56a86d7b"
+      },
       "source": {
         "authors": [
           "Mike Sheppard"
@@ -34,7 +58,7 @@
         "revision": "f97044b1414f858bdfe4d141dbe3d285604411d4",
         "sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "033c2d07e455bdc0ed96ad73cad7d7d14aa5315f660ad136a3917dfe56a86d7b"
     }
   }
