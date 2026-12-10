@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225806-8F70-HermiteAbsoluteCoefficientModeDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every order $n\\in\\mathbb N$, let $b(n)$ be the smallest exponent attaining the largest absolute coefficient of the physicists’ Hermite polynomial $H_n$. Thus $b(n)\\le n$ and, for every $j\\in\\{0,\\ldots,n\\}$,\n$$|[x^j]H_n(x)|\\le |[x^{b(n)}]H_n(x)|,\\qquad\n|[x^j]H_n(x)|=|[x^{b(n)}]H_n(x)|\\ \\Longrightarrow\\ b(n)\\le j.$$\n\nProve that every consecutive difference satisfies\n$$b(n+1)-b(n)\\in\\{1,-1\\}\\qquad(n\\in\\mathbb N),$$\nwith subtraction in $\\mathbb Z$.",
+          "title": "Consecutive differences of the Hermite absolute-coefficient mode",
+          "value": "The conjecture determines the possible step sizes of the smallest maximizing exponent as the Hermite order increases, including orders with tied largest absolute coefficients."
+        },
+        "zh": {
+          "statement": "对每个阶数 $n\\in\\mathbb N$，令 $b(n)$ 为物理学家型埃尔米特多项式 $H_n$ 中系数绝对值达到最大值的最小指数。也就是说，$b(n)\\le n$，且对每个 $j\\in\\{0,\\ldots,n\\}$ 都有\n$$|[x^j]H_n(x)|\\le |[x^{b(n)}]H_n(x)|,\\qquad\n|[x^j]H_n(x)|=|[x^{b(n)}]H_n(x)|\\ \\Longrightarrow\\ b(n)\\le j.$$\n\n证明每个相邻差都满足\n$$b(n+1)-b(n)\\in\\{1,-1\\}\\qquad(n\\in\\mathbb N),$$\n其中减法在 $\\mathbb Z$ 中进行。",
+          "title": "埃尔米特多项式绝对值最大系数的最小指数之相邻差",
+          "value": "该猜想刻画阶数每增加一阶时，使系数绝对值达到最大的最小指数的可能变化量，并涵盖最大值并列的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mike Sheppard"
+        ],
+        "locator": "OEIS A381524, revision 18, second %C entry in Comments. The %N entry defines the selector, the first component of %O is zero, and the %e entries for orders five and eight fix the normalization and the tie rule.",
+        "path": "README.md",
+        "prior_credit": "Mike Sheppard proposed the consecutive-difference conjecture in OEIS A381524 (2025). The TrureTuring project supplies a complete Lean proof in HermiteAbsoluteMode.result.",
+        "revision": "f97044b1414f858bdfe4d141dbe3d285604411d4",
+        "sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72"
+      },
+      "state": "preparing",
+      "target_digest": "033c2d07e455bdc0ed96ad73cad7d7d14aa5315f660ad136a3917dfe56a86d7b"
+    }
+  }
 }
