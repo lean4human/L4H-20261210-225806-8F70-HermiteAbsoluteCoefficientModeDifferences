@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Orders start at zero, with $n\\in\\mathbb N=\\{0,1,2,\\ldots\\}$. Use the physicists’ normalization over $\\mathbb Q$ given by\n$$H_n(x)=n!\\sum_{r=0}^{\\lfloor n/2\\rfloor}\n\\frac{(-1)^r(2x)^{n-2r}}{r!\\,(n-2r)!}.$$",
+      "id": "physicists-normalization",
+      "lean_fragment": "  let hermite (n : ℕ) : Polynomial ℚ :=\n    ∑ r ∈ Finset.range (n / 2 + 1), Polynomial.monomial (n - 2 * r)\n      ((-1 : ℚ) ^ r * n.factorial * 2 ^ (n - 2 * r) /\n        (r.factorial * (n - 2 * r).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every order $n\\in\\mathbb N$, let $b(n)$ be the smallest exponent attaining the largest absolute coefficient of the physicists’ Hermite polynomial $H_n$. Thus $b(n)\\le n$ and, for every $j\\in\\{0,\\ldots,n\\}$,",
+      "id": "selector-range",
+      "lean_fragment": "∃ b : ℕ → ℕ,\n    (∀ n : ℕ, b n ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|[x^j]H_n(x)|\\le |[x^{b(n)}]H_n(x)|,\\qquad",
+      "id": "absolute-maximum",
+      "lean_fragment": "(∀ j : ℕ, j ≤ n → |(hermite n).coeff j| ≤ |(hermite n).coeff (b n)|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|[x^j]H_n(x)|=|[x^{b(n)}]H_n(x)|\\ \\Longrightarrow\\ b(n)\\le j.$$",
+      "id": "least-tied-exponent",
+      "lean_fragment": "(∀ j : ℕ, j ≤ n → |(hermite n).coeff j| = |(hermite n).coeff (b n)| → b n ≤ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every consecutive difference satisfies\n$$b(n+1)-b(n)\\in\\{1,-1\\}\\qquad(n\\in\\mathbb N),$$\nwith subtraction in $\\mathbb Z$.",
+      "id": "adjacent-integer-difference",
+      "lean_fragment": "    ∀ n : ℕ, (b (n + 1) : ℤ) - (b n : ℤ) = 1 ∨\n      (b (n + 1) : ℤ) - (b n : ℤ) = -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f97044b1414f858bdfe4d141dbe3d285604411d4",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the rational Hermite polynomial and the least maximizing exponent for every order starting at zero. It states that the next selected exponent minus the current one is always positive one or negative one.",
+      "credit": "Mike Sheppard is credited with proposing the consecutive-difference conjecture in the On-Line Encyclopedia of Integer Sequences entry A381524. Trureturing supplied the subsequent complete Lean proof.",
+      "motivation": "Track how the position of the largest absolute coefficient changes when the order of a physicists’ Hermite polynomial increases by one. Selecting the least exponent gives a definite sequence even in orders with tied coefficients.",
+      "statement": "For every order $n\\in\\mathbb N$, let $b(n)$ be the smallest exponent attaining the largest absolute coefficient of the physicists’ Hermite polynomial $H_n$. Thus $b(n)\\le n$ and, for every $j\\in\\{0,\\ldots,n\\}$,\n$$|[x^j]H_n(x)|\\le |[x^{b(n)}]H_n(x)|,\\qquad\n|[x^j]H_n(x)|=|[x^{b(n)}]H_n(x)|\\ \\Longrightarrow\\ b(n)\\le j.$$\n\nProve that every consecutive difference satisfies\n$$b(n+1)-b(n)\\in\\{1,-1\\}\\qquad(n\\in\\mathbb N),$$\nwith subtraction in $\\mathbb Z$.",
+      "title": "Consecutive differences of the Hermite absolute-coefficient mode"
+    },
+    "zh": {
+      "contribution": "形式化陈述规定有理系数的埃尔米特多项式，刻画从零阶开始每阶所选的最小指数，并断言下一阶所选指数减去当前所选指数总是正一或负一。",
+      "credit": "Mike Sheppard 在《整数数列在线百科全书》条目 A381524 提出相邻差猜想。Trureturing 随后给出了完整的 Lean 证明。",
+      "motivation": "逐阶比较物理学家型埃尔米特多项式的系数绝对值，并在最大值并列时选最小指数，由此考察所选指数随阶数增加一阶怎样变化。",
+      "statement": "对每个阶数 $n\\in\\mathbb N$，令 $b(n)$ 为物理学家型埃尔米特多项式 $H_n$ 中系数绝对值达到最大值的最小指数。也就是说，$b(n)\\le n$，且对每个 $j\\in\\{0,\\ldots,n\\}$ 都有\n$$|[x^j]H_n(x)|\\le |[x^{b(n)}]H_n(x)|,\\qquad\n|[x^j]H_n(x)|=|[x^{b(n)}]H_n(x)|\\ \\Longrightarrow\\ b(n)\\le j.$$\n\n证明每个相邻差都满足\n$$b(n+1)-b(n)\\in\\{1,-1\\}\\qquad(n\\in\\mathbb N),$$\n其中减法在 $\\mathbb Z$ 中进行。",
+      "title": "埃尔米特多项式绝对值最大系数的最小指数之相邻差"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225806-8F70-HermiteAbsoluteCoefficientModeDifferences",
+  "review_scope": {
+    "boundary_cases": "Order zero is included, every comparison covers both endpoints of a row, and the eighth-order tie between exponents two and four chooses two.",
+    "correspondence": {
+      "conclusion": "For each natural order, the selected exponent for the successor order minus the selected exponent for the current order equals positive one or negative one as an integer.",
+      "correspondence": "The function certified by the degree bound, absolute maximality and least tie is exactly the OEIS selector. The same function occurs twice in the consecutive-difference law.",
+      "definitions": "The examples and HermiteH program identify the physicists’ convention. The finite rational polynomial, comparison of absolute values and least-exponent tie rule express this source convention.",
+      "hypotheses": "The source starts at order zero. The quantified row covers all natural exponents through its order, with no exclusions for zeros, signs or ties.",
+      "reviewer": "site-review-BdCLEkI-aBmH6SfP0VSz4n_OEBQnBaSRB8N515KNhPc",
+      "scope": "The complete target is the difference assertion in the second Comments entry, supported by the sequence definition, offset and examples. The first Comments entry records a separate tie-order topic.",
+      "source_statement": "In OEIS A381524 revision eighteen, the name defines the least exponent of a largest coefficient ignoring signs. The second Comments entry conjectures that the consecutive differences are positive one or negative one."
+    },
+    "dependencies": "The target defines the polynomial directly from factorials, a bounded sum and rational monomials. Its proposition has no additional premise or dependency on the subsequent Trureturing proof.",
+    "domains": "Orders and exponents are natural numbers including zero. Coefficients are rational and the two exponents are converted to integers before subtraction.",
+    "nonvacuity": "Every finite row has a nonzero leading coefficient and a least maximizing exponent. There is a successor for each natural order, including zero.",
+    "preparer": "site-publication-f97044b1414f858bdfe4d141dbe3d285604411d4",
+    "reviewer": "site-review-BdCLEkI-aBmH6SfP0VSz4n_OEBQnBaSRB8N515KNhPc",
+    "source_sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72",
+    "target_digest": "033c2d07e455bdc0ed96ad73cad7d7d14aa5315f660ad136a3917dfe56a86d7b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mike Sheppard"
+    ],
+    "locator": "OEIS A381524, revision 18, second %C entry in Comments. The %N entry defines the selector, the first component of %O is zero, and the %e entries for orders five and eight fix the normalization and the tie rule.",
+    "path": "README.md",
+    "prior_credit": "Mike Sheppard proposed the consecutive-difference conjecture in OEIS A381524 (2025). The TrureTuring project supplies a complete Lean proof in HermiteAbsoluteMode.result.",
+    "revision": "f97044b1414f858bdfe4d141dbe3d285604411d4",
+    "sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72"
+  },
+  "source_digest": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72",
+  "sources": {
+    "README.md": {
+      "sha256": "0823160d775fba211cc00bf1ba242c59485b1a63f5b731c215202fca67ec9d72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.Order.Field.Rat\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let hermite (n : ℕ) : Polynomial ℚ :=\n    ∑ r ∈ Finset.range (n / 2 + 1), Polynomial.monomial (n - 2 * r)\n      ((-1 : ℚ) ^ r * n.factorial * 2 ^ (n - 2 * r) /\n        (r.factorial * (n - 2 * r).factorial))\n  ∃ b : ℕ → ℕ,\n    (∀ n : ℕ, b n ≤ n ∧\n      (∀ j : ℕ, j ≤ n → |(hermite n).coeff j| ≤ |(hermite n).coeff (b n)|) ∧\n      (∀ j : ℕ, j ≤ n → |(hermite n).coeff j| = |(hermite n).coeff (b n)| → b n ≤ j)) ∧\n    ∀ n : ℕ, (b (n + 1) : ℤ) - (b n : ℤ) = 1 ∨\n      (b (n + 1) : ℤ) - (b n : ℤ) = -1\n",
+    "state": "preparing",
+    "target_digest": "033c2d07e455bdc0ed96ad73cad7d7d14aa5315f660ad136a3917dfe56a86d7b"
+  },
+  "target_id": "proposition"
+}
